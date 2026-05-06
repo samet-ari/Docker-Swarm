@@ -1,4 +1,4 @@
-# Docker Swarm - Résilience et Continuité d'Activité
+﻿# Docker Swarm - Résilience et Continuité d'Activité
 
 ## Description
 Déploiement d'un cluster Docker Swarm pour la continuité et la reprise d'activité (PCA/PRA) sur des machines virtuelles Debian 12.
@@ -21,6 +21,7 @@ Déploiement d'un cluster Docker Swarm pour la continuité et la reprise d'activ
 | PHP | php-custom:1.2 | 9000 |
 | Nginx | nginx-custom:1.1 | 80 |
 | VSCode Server | code-server | 8080 |
+| Portainer | portainer-ce:latest | 9000 |
 
 ## Prérequis
 - VMware + Debian 12
@@ -52,6 +53,19 @@ docker service create --name mariadb ...
 docker service create --name php ...
 docker service create --name nginx ...
 docker service create --name vscode ...
+```
+
+### 5. Déployer Portainer
+```bash
+docker service create \
+  --name portainer \
+  --network swarm-network \
+  --publish published=9000,target=9000 \
+  --replicas 1 \
+  --constraint 'node.role == manager' \
+  --mount type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock \
+  --mount type=volume,source=portainer_data,target=/data \
+  portainer/portainer-ce:latest
 ```
 
 ## Tests PCA/PRA
