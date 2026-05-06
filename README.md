@@ -25,7 +25,7 @@ Déploiement d'un cluster Docker Swarm pour la continuité et la reprise d'activ
 
 ## Prérequis
 - VMware + Debian 12
-- Docker 29.x
+- Docker 29.3
 - Docker Swarm
 
 ## Installation
